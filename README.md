@@ -1,6 +1,6 @@
 # Lab M2.06 - CloudWatch Monitoring and Alarms
 
-**Repository:** [https://github.com/cloud-engineering-bootcamp/ce-lab-cloudwatch-monitoring](https://github.com/cloud-engineering-bootcamp/ce-lab-cloudwatch-monitoring)
+**Repository:** [https://github.com/MaryaAhmadi/ce-lab-cloudwatch-monitoring.git/ce-lab-cloudwatch-monitoring](https://github.com/cloud-engineering-bootcamp/ce-lab-cloudwatch-monitoring)
 
 **Activity Type:** Individual  
 **Estimated Time:** 30-45 minutes
@@ -24,94 +24,82 @@ Set up comprehensive monitoring for your EC2 instance:
 
 **Success:** Receive email when CPU exceeds threshold
 
-## Quick Steps
+## Step-by-Step Process
 
-```bash
-# 1. Create SNS topic for notifications
-aws sns create-topic --name ec2-alerts
-aws sns subscribe --topic-arn arn:aws:sns:region:account:ec2-alerts \
-  --protocol email --notification-endpoint your@email.com
-# (Confirm subscription in email)
+### 1. Create SNS Topic for Notifications
+- Topic name: `ec2-alerts`
+- ARN: `arn:aws:sns:us-east-1:202145728564:ec2-alerts`
+- Email subscription: `maryamahmadi.apply@gmail.com`
+- Subscription confirmed in email
+- Purpose: Receive notifications when an alarm is triggered
 
-# 2. Create CPU alarm
-aws cloudwatch put-metric-alarm \
-  --alarm-name high-cpu-alarm \
-  --alarm-description "Alert when CPU > 80%" \
-  --metric-name CPUUtilization \
-  --namespace AWS/EC2 \
-  --statistic Average \
-  --period 300 \
-  --evaluation-periods 2 \
-  --threshold 80 \
-  --comparison-operator GreaterThanThreshold \
-  --dimensions Name=InstanceId,Value=i-xxxxx \
-  --alarm-actions arn:aws:sns:region:account:ec2-alerts
+### 2. Create CPU Utilization Alarm
+- Metric: `CPUUtilization`
+- Instance: `i-0f75c7fd2c3f4f7a9`
+- Threshold: 80%
+- Statistic: Average
+- Period: 5 minutes
+- Evaluation periods: 2
+- Alarm actions: `ec2-alerts` SNS Topic
+- Alarm name: `high-cpu-alarm`
+- Purpose: Alert when CPU usage exceeds 80% to detect high load
 
-# 3. Stress test to trigger alarm
-ssh instance
-sudo yum install -y stress
+### 3. Create StatusCheckFailed Alarm
+- Metric: `StatusCheckFailed_System`
+- Instance: `i-0f75c7fd2c3f4f7a9`
+- Threshold: 0
+- Statistic: Maximum
+- Period: 1 minute
+- Evaluation periods: 1
+- Alarm actions: `ec2-alerts` SNS Topic
+- Alarm name: `status-check-failed-alarm`
+- Purpose: Detect EC2 instance system failures immediately
+
+### 4. Stress Test CPU
+- SSH to EC2 instance:
+  ```bash
+  ssh -i ~/Downloads/ce-lab-key.pem ec2-user@100.53.186.189
+
+Install stress tool:
+sudo dnf install -y stress
+
+
+Run CPU stress test for 10 minutes:
+
 stress --cpu 2 --timeout 600s
-# Wait 10 minutes for alarm
 
-# 4. Check alarm status
-aws cloudwatch describe-alarms --alarm-names high-cpu-alarm
-```
 
-## 📤 What to Submit
 
-**Submission Type:** File Upload (ZIP)
+Observed alarm trigger and email notification
 
-Create a ZIP file named `lab-m2-cloudwatch-monitoring.zip` containing:
+5. CloudWatch Metrics and Alarms
 
-1. **CloudWatch Configuration:**
-   - `alarm-config.json` (your alarm configuration exported/documented)
-   - `sns-topic-details.txt` (SNS topic ARN and subscription info)
-   - `metrics-query.txt` (any custom metrics queries you created)
+Verified CPU Utilization dashboard
 
-2. **Screenshots** (in `screenshots/` folder):
-   - CloudWatch Metrics dashboard showing CPU utilization
-   - Alarm creation in AWS Console
-   - Alarm in "ALARM" state (after triggering)
-   - Alarm in "OK" state (after resolving)
-   - SNS topic subscription confirmation
-   - Email notification received
-   - CloudWatch Logs (if configured)
+Alarm triggered when CPU exceeded 80%
 
-3. **Test Documentation:**
-   - `stress-test-log.txt` (output from your CPU stress test)
-   - `alarm-timeline.txt` (when alarm triggered, duration, recovery)
+Alarm returned to OK after stress test ended
 
-4. **Lab Report** (`README.md`):
-   - Step-by-step process
-   - Why monitoring is important
-   - Explanation of your alarm thresholds (why did you choose them?)
-   - How SNS notifications work
-   - Metrics analysis: What did you observe during the stress test?
-   - Real-world use cases for CloudWatch alarms
+StatusCheckFailed alarm remained in OK state (no system failures during test)
 
-**File Structure:**
-```
-lab-m2-cloudwatch-monitoring.zip
-├── README.md
-├── configs/
-│   ├── alarm-config.json
-│   ├── sns-topic-details.txt
-│   └── metrics-query.txt
-├── test-results/
-│   ├── stress-test-log.txt
-│   └── alarm-timeline.txt
-└── screenshots/
-    ├── 01-cloudwatch-metrics-dashboard.png
-    ├── 02-alarm-creation.png
-    ├── 03-alarm-triggered.png
-    ├── 04-alarm-resolved.png
-    ├── 05-sns-subscription.png
-    ├── 06-email-notification.png
-    └── 07-cloudwatch-logs.png (optional)
-```
 
-## Grading: 100 points
-- Alarm creation and configuration: 30pts
-- SNS notifications working (email received): 25pts
-- Metrics analysis and testing: 25pts
-- Documentation and insights: 20pts
+
+
+1.Why Monitoring is Important:
+
+Monitoring EC2 instances is critical to detect performance issues, prevent downtime, and optimize costs. CloudWatch alarms provide real-time alerts for CPU spikes, system failures, and other metrics, allowing immediate action.
+
+2.Explanation of Alarm Thresholds:
+
+CPU Alarm threshold = 80% to detect high load
+StatusCheckFailed threshold = 0 to detect system failures immediately
+
+3.SNS Notifications:
+
+CloudWatch alarms send messages to the SNS topic, which then forwards notifications to all subscribers (email in this case).
+
+4.Metrics Analysis:
+
+During the stress test, CPU utilization reached near 100%. The high-cpu-alarm changed from INSUFFICIENT_DATA → ALARM → OK. Email notification was received successfully
+
+

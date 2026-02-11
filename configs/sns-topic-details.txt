@@ -1,0 +1,5 @@
+Topic Name: ec2-alerts
+Topic ARN: arn:aws:sns:us-east-1:202145728564:ec2-alerts
+Subscription Email: maryamahmadi.apply@gmail.com
+Subscription Status: Confirmed
+

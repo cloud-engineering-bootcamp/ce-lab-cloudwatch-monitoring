@@ -1,0 +1,36 @@
+{
+    "MetricAlarms": [
+        {
+            "AlarmName": "high-cpu-alarm",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:202145728564:alarm:high-cpu-alarm",
+            "AlarmDescription": "Alert when CPU utilization exceeds 80%",
+            "AlarmConfigurationUpdatedTimestamp": "2026-02-11T16:49:22.771000+01:00",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:202145728564:ec2-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "INSUFFICIENT_DATA",
+            "StateReason": "Unchecked: Initial alarm creation",
+            "StateUpdatedTimestamp": "2026-02-11T16:49:22.771000+01:00",
+            "MetricName": "CPUCreditUsage",
+            "Namespace": "AWS/EC2",
+            "Statistic": "Average",
+            "Dimensions": [
+                {
+                    "Name": "InstanceId",
+                    "Value": "i-02ff2d33c91eefa8d"
+                }
+            ],
+            "Period": 300,
+            "EvaluationPeriods": 1,
+            "DatapointsToAlarm": 1,
+            "Threshold": 80.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "missing",
+            "StateTransitionedTimestamp": "2026-02-11T16:49:22.771000+01:00"
+        }
+    ],
+    "CompositeAlarms": []
+}
