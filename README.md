@@ -30,7 +30,7 @@ Set up comprehensive monitoring for your EC2 instance:
 # 1. Create SNS topic for notifications
 aws sns create-topic --name ec2-alerts
 aws sns subscribe --topic-arn arn:aws:sns:region:account:ec2-alerts \
-  --protocol email --notification-endpoint your@email.com
+  --protocol email --notification-endpoint rixwwan@gmail.com
 # (Confirm subscription in email)
 
 # 2. Create CPU alarm
