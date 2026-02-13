@@ -1,0 +1,5 @@
+SNS Topic Name: ec2-alerts
+Region: us-east-1
+Protocol: Email
+Subscription Status: Confirmed
+Purpose: Send CloudWatch alarm notifications when thresholds are breached

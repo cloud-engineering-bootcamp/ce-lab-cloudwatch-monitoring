@@ -29,8 +29,8 @@ Set up comprehensive monitoring for your EC2 instance:
 ```bash
 # 1. Create SNS topic for notifications
 aws sns create-topic --name ec2-alerts
-aws sns subscribe --topic-arn arn:aws:sns:region:account:ec2-alerts \
-  --protocol email --notification-endpoint your@email.com
+aws sns subscribe --arn:aws:sns:us-east-1:369073368965:ec2-alerts \
+  --protocol email --notification-endpoint tboyesen12@hotmail.com
 # (Confirm subscription in email)
 
 # 2. Create CPU alarm
@@ -64,30 +64,12 @@ aws cloudwatch describe-alarms --alarm-names high-cpu-alarm
 Create a ZIP file named `lab-m2-cloudwatch-monitoring.zip` containing:
 
 1. **CloudWatch Configuration:**
-   - `alarm-config.json` (your alarm configuration exported/documented)
-   - `sns-topic-details.txt` (SNS topic ARN and subscription info)
-   - `metrics-query.txt` (any custom metrics queries you created)
 
 2. **Screenshots** (in `screenshots/` folder):
    - CloudWatch Metrics dashboard showing CPU utilization
-   - Alarm creation in AWS Console
+
    - Alarm in "ALARM" state (after triggering)
    - Alarm in "OK" state (after resolving)
-   - SNS topic subscription confirmation
-   - Email notification received
-   - CloudWatch Logs (if configured)
-
-3. **Test Documentation:**
-   - `stress-test-log.txt` (output from your CPU stress test)
-   - `alarm-timeline.txt` (when alarm triggered, duration, recovery)
-
-4. **Lab Report** (`README.md`):
-   - Step-by-step process
-   - Why monitoring is important
-   - Explanation of your alarm thresholds (why did you choose them?)
-   - How SNS notifications work
-   - Metrics analysis: What did you observe during the stress test?
-   - Real-world use cases for CloudWatch alarms
 
 **File Structure:**
 ```

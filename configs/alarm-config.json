@@ -1,0 +1,19 @@
+{
+  "AlarmName": "high-cpu-alarm",
+  "MetricName": "CPUUtilization",
+  "Namespace": "AWS/EC2",
+  "Statistic": "Average",
+  "Period": 300,
+  "EvaluationPeriods": 2,
+  "Threshold": 80,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "i-xxxxxxxxxxxx"
+    }
+  ],
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:369073368965:ec2-alerts"
+  ]
+}

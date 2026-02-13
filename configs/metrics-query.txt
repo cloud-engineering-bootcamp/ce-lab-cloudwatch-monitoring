@@ -1,0 +1,7 @@
+Namespace: AWS/EC2
+Metric: CPUUtilization
+Statistic: Average
+Period: 300 seconds
+Dimensions:
+- InstanceId
+Purpose: Monitor EC2 CPU performance
