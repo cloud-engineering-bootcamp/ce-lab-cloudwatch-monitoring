@@ -1,0 +1,36 @@
+aws cloudwatch describe-alarms --alarm-names high-cpu-alarm
+{
+    "MetricAlarms": [
+        {
+            "AlarmName": "high-cpu-alarm",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:369073368965:alarm:high-cpu-alarm",
+            "AlarmDescription": "Alert when CPU > 80%",
+            "AlarmConfigurationUpdatedTimestamp": "2026-02-11T16:09:53.084000+00:00",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:369073368965:ec2-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "INSUFFICIENT_DATA",
+            "StateReason": "Unchecked: Initial alarm creation",
+            "StateUpdatedTimestamp": "2026-02-11T16:09:53.084000+00:00",
+            "MetricName": "CPUUtilization",
+            "Namespace": "AWS/EC2",
+            "Statistic": "Average",
+            "Dimensions": [
+                {
+                    "Name": "InstanceId",
+                    "Value": "i-xxxxx"
+                }
+            ],
+            "Period": 300,
+            "EvaluationPeriods": 2,
+            "Threshold": 80.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "StateTransitionedTimestamp": "2026-02-11T16:09:53.084000+00:00"
+        }
+    ],
+    "CompositeAlarms": []
+}
+(END)

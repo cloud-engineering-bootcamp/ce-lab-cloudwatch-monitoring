@@ -1,0 +1,3 @@
+stress --cpu 2 --timeout 600s
+stress: info: [27475] dispatching hogs: 2 cpu, 0 io, 0 vm, 0 hdd
+stress: info: [27475] successful run completed in 600s
