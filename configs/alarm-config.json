@@ -1,0 +1,22 @@
+{
+  "AlarmName": "high-cpu-alarm",
+  "AlarmArn": "arn:aws:cloudwatch:us-east-1:101551113442:alarm:high-cpu-alarm",
+  "AlarmDescription": "Alert when CPU > 80%",
+  "MetricName": "CPUUtilization",
+  "Namespace": "AWS/EC2",
+  "Statistic": "Average",
+  "Period": 300,
+  "EvaluationPeriods": 2,
+  "Threshold": 80.0,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "i-0ac727e57fa374322"
+    }
+  ],
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:101551113442:ec2-alerts"
+  ],
+  "ActionsEnabled": true
+}

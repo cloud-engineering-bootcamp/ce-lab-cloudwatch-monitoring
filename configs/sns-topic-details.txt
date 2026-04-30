@@ -1,0 +1,3 @@
+SNS Topic ARN: arn:aws:sns:us-east-1:101551113442:ec2-alerts
+Subscription: email | Confirmed
+Region: us-east-1

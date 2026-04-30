@@ -1,0 +1,6 @@
+Stress test executed on instance i-0ac727e57fa374322.
+Command: stress --cpu 2 --timeout 600s
+Duration: 10 minutes.
+CPU reached 99.99%.
+Alarm triggered and email received.
+Alarm recovered to OK state after test ended.
